@@ -250,7 +250,8 @@ class HDCAT_Admin
                     <th scope="row"><?php esc_html_e('Branding', 'hdwebmobile-pdf-product-catalog'); ?></th>
                     <td>
                         <label><?php esc_html_e('Accent colour', 'hdwebmobile-pdf-product-catalog'); ?> <input type="color" name="accent" value="<?php echo esc_attr($c['accent']); ?>" /></label>
-                        <p><label><?php esc_html_e('Footer text', 'hdwebmobile-pdf-product-catalog'); ?><br /><input type="text" name="footer" class="large-text" maxlength="200" value="<?php echo esc_attr($c['footer']); ?>" placeholder="<?php echo esc_attr(get_bloginfo('name') . ' · ' . home_url('/')); ?>" /></label></p>
+                        <p><label><?php esc_html_e('Footer text (optional)', 'hdwebmobile-pdf-product-catalog'); ?><br /><input type="text" name="footer" class="large-text" maxlength="200" value="<?php echo esc_attr($c['footer']); ?>" placeholder="<?php esc_attr_e('e.g. Prices excl. VAT · sales@example.com', 'hdwebmobile-pdf-product-catalog'); ?>" /></label></p>
+                        <p class="description"><?php esc_html_e('Printed at the bottom of every page. Leave empty for no footer; page numbers are always shown.', 'hdwebmobile-pdf-product-catalog'); ?></p>
                     </td>
                 </tr>
                 <tr>

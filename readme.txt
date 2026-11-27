@@ -26,7 +26,7 @@ Click **Open as PDF**: the catalog opens as a clean, print-ready page and your b
 * Order by category, name, SKU or price
 * Cover page with your site logo, title, subtitle and date
 * Contents page when grouped by category
-* Your accent colour, plus a footer and page numbers on every page
+* Your accent colour, page numbers, and an optional footer line on every page
 * Optional private link to share a catalog with customers; it can be replaced at any time and is hidden from search engines
 
 = Security by design =

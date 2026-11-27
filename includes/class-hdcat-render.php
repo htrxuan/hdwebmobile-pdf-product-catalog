@@ -100,10 +100,10 @@ final class HDCAT_Render
         }
 
         wp_enqueue_style('hdcat-print', HDCAT_PLUGIN_URL . 'assets/css/hdcat-print.css', array(), HDCAT_VERSION);
-        $footer_text = '' !== $catalog['footer'] ? $catalog['footer'] : get_bloginfo('name') . ' · ' . home_url('/');
+        $footer_text = $catalog['footer']; // Optional: no footer line unless the store owner sets one.
         // Plain text in a CSS string: drop anything that could end the string or the style element.
         $css_footer = str_replace(array('\\', '"', '<', '>', "\n", "\r"), array('', "'", '', '', ' ', ' '), wp_strip_all_tags($footer_text));
-        wp_add_inline_style('hdcat-print', ':root{--hdcat-accent:' . sanitize_hex_color($catalog['accent']) . ';}@page{@bottom-center{content:"' . $css_footer . '";font-size:9px;color:#787c82;}}');
+        wp_add_inline_style('hdcat-print', ':root{--hdcat-accent:' . sanitize_hex_color($catalog['accent']) . ';}' . ('' !== $css_footer ? '@page{@bottom-center{content:"' . $css_footer . '";font-size:9px;color:#787c82;}}' : ''));
         wp_enqueue_script('hdcat-print', HDCAT_PLUGIN_URL . 'assets/js/hdcat-print.js', array(), HDCAT_VERSION, true);
         wp_localize_script('hdcat-print', 'hdcatPrint', array('auto' => $auto_print ? 1 : 0));
 
@@ -183,7 +183,7 @@ final class HDCAT_Render
 <?php endforeach; ?>
 </main>
 
-<footer class="hdcat-footer"><?php echo esc_html($footer_text); ?></footer>
+<?php if ('' !== $footer_text) : ?><footer class="hdcat-footer"><?php echo esc_html($footer_text); ?></footer><?php endif; ?>
 <?php wp_print_scripts('hdcat-print'); ?>
 </body>
 </html>
