@@ -2,7 +2,7 @@
 Contributors: htrxuan
 Donate link: https://paypal.me/htrxuan/20
 Tags: pdf catalog, product catalog, price list, print catalog, b2b
-Requires at least: 6.9
+Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.0
@@ -10,7 +10,7 @@ Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Build printable product catalogs and price lists from your WooCommerce products and save them as PDF from any browser.
+Build printable product catalogs and price lists from your WooCommerce products, filter by category, and save them as PDF from any web browser.
 
 == Description ==
 
@@ -29,12 +29,13 @@ Click **Open as PDF**: the catalog opens as a clean, print-ready page and your b
 * Your accent colour, page numbers, and an optional footer line on every page
 * Optional private link to share a catalog with customers; it can be replaced at any time and is hidden from search engines
 
-= Security by design =
+= Technical & Security Highlights =
 * Only published products that are visible in your shop are ever included: drafts, private, password-protected and hidden products never appear, even on a shared link.
 * Shared links use a long random key that is checked in constant time; switching sharing off, deleting the catalog or making a new link stops the old one working.
 * Only users who can manage WooCommerce can create, open or change catalogs, and every change is protected by a nonce. All text is escaped on output.
+* **HPOS compatible.** Declared compatible with WooCommerce High-Performance Order Storage. Order data, where used, goes through the WooCommerce order API.
 
-= Limitations (please read before installing) =
+= Scope & Limitations =
 * The PDF is made by the browser's own "Save as PDF". The page footer and page numbers appear in Chrome and Edge; other browsers may leave them out.
 * Up to 500 products and 20 catalogs.
 * Prices are the prices the person opening the catalog would see in your shop.
